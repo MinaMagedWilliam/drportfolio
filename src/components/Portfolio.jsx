@@ -31,26 +31,39 @@ const Portfolio = () => {
       }
       
       // Transform Supabase data to match our component structure
-      const transformedProjects = fetchedProjects.map(project => ({
-        id: project.id,
-        title: project.title,
-        categories: project.categories || [], // Array of categories
-        description: project.description,
-        details: project.details,
-        technologies: project.technologies,
-        image: project.imageId 
+      const transformedProjects = fetchedProjects.map(project => {
+        const coverImage = project.imageId
           ? supabaseService.getFileView(project.imageId)
-          : 'https://via.placeholder.com/400x300/1a1a1a/00d9ff?text=No+Image',
-        galleryImages: project.galleryImages 
-          ? project.galleryImages.map(id => supabaseService.getFileView(id))
-          : [],
-        videoUrl: project.videoUrl || '',
-        videoId: project.videoId || '', // Uploaded video file ID
-        videoFileUrl: project.videoId 
-          ? supabaseService.getFileView(project.videoId)
-          : null,
-        liveDemo: project.liveDemo || '', // Live demo URL for portfolio projects
-      }));
+          : null;
+
+        const uploadedGallery = (project.galleryImages || [])
+          .map(id => supabaseService.getFileView(id))
+          .filter(Boolean);
+
+        // In the modal, show the cover first, then the uploaded gallery images.
+        // Avoid duplicating the cover if it was also added to the gallery.
+        const galleryImages = coverImage
+          ? [coverImage, ...uploadedGallery.filter(url => url !== coverImage)]
+          : uploadedGallery;
+
+        return {
+          id: project.id,
+          title: project.title,
+          categories: project.categories || [], // Array of categories
+          description: project.description,
+          details: project.details,
+          technologies: project.technologies,
+          image: coverImage ||
+            'https://via.placeholder.com/400x300/1a1a1a/00d9ff?text=No+Image',
+          galleryImages,
+          videoUrl: project.videoUrl || '',
+          videoId: project.videoId || '', // Uploaded video file ID
+          videoFileUrl: project.videoId 
+            ? supabaseService.getFileView(project.videoId)
+            : null,
+          liveDemo: project.liveDemo || '', // Live demo URL for portfolio projects
+        };
+      });
       
       setProjects(transformedProjects);
     } catch (error) {
