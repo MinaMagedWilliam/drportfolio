@@ -93,7 +93,7 @@
 .portfolio-image-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 75%; /* 4:3 aspect ratio */
+  padding-top: 50%; /* 2:1 aspect ratio */
   overflow: hidden;
 }
 
