@@ -125,14 +125,15 @@ portfolio/
 
 ### About Section
 - Professional bio
-- Three skill cards:
-  - Clinical Dentistry
+- Four skill cards:
+  - Restorative & Surgical Dentistry
   - Dental Motion Graphics
   - Digital Dentistry
+  - Portfolio Websites
 
 ### Portfolio Section
 - Filterable project gallery
-- Categories: All, Clinical, Motion Graphics, Digital
+- Categories: All, Surgery, Endo, Operative, Fixed, Motion Graphics, Digital, Portfolios
 - Placeholder images (ready to be replaced)
 - Hover effects and smooth transitions
 

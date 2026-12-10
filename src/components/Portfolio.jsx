@@ -67,7 +67,7 @@ const Portfolio = () => {
     {
       id: 1,
       title: 'Dental Case Study',
-      categories: ['clinical'], // Changed to array
+      categories: ['operative'], // Changed to array
       description: 'Complex restorative procedure with digital workflow',
       image: 'https://via.placeholder.com/400x300/1a1a1a/00d9ff?text=Clinical+Case',
       details: 'Comprehensive treatment including crown and bridge work using CAD/CAM technology. Patient presented with multiple missing teeth and required full mouth rehabilitation.',
@@ -112,7 +112,7 @@ const Portfolio = () => {
     {
       id: 6,
       title: 'Orthodontic Treatment',
-      categories: ['clinical'], // Changed to array
+      categories: ['operative'], // Changed to array
       description: 'Comprehensive orthodontic case',
       image: 'https://via.placeholder.com/400x300/1a1a1a/c0c0c0?text=Ortho+Case',
       details: 'Full orthodontic treatment including clear aligner therapy. Digital treatment planning from start to finish with predictable results.',
@@ -246,18 +246,28 @@ const Portfolio = () => {
 
   const filters = [
     { id: 'all', label: 'All Projects' },
-    { id: 'clinical', label: 'Clinical' },
+    { id: 'surgery', label: 'Surgery' },
+    { id: 'endo', label: 'Endo' },
+    { id: 'operative', label: 'Operative' },
+    { id: 'fixed', label: 'Fixed' },
     { id: 'motion', label: 'Motion Graphics' },
     { id: 'digital', label: 'Digital' },
     { id: 'portfolios', label: 'Portfolios' },
   ];
 
+  // Virtual group used by the "Restorative & Surgical Dentistry" skill card.
+  const restorativeCategories = ['surgery', 'endo', 'operative', 'fixed'];
+
   const filteredProjects =
     filter === 'all'
       ? projects
-      : projects.filter((project) => 
-          project.categories && project.categories.includes(filter)
-        );
+      : filter === 'restorative'
+        ? projects.filter((project) =>
+            project.categories?.some((category) => restorativeCategories.includes(category))
+          )
+        : projects.filter((project) => 
+            project.categories && project.categories.includes(filter)
+          );
 
   // Listen for filter events from About section
   useEffect(() => {

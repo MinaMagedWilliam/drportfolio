@@ -328,10 +328,34 @@ const AdminDashboard = () => {
                     <label className="checkbox-label">
                       <input
                         type="checkbox"
-                        checked={formData.categories.includes('clinical')}
-                        onChange={() => handleCategoryChange('clinical')}
+                        checked={formData.categories.includes('surgery')}
+                        onChange={() => handleCategoryChange('surgery')}
                       />
-                      <span>Clinical</span>
+                      <span>Surgery</span>
+                    </label>
+                    <label className="checkbox-label">
+                      <input
+                        type="checkbox"
+                        checked={formData.categories.includes('endo')}
+                        onChange={() => handleCategoryChange('endo')}
+                      />
+                      <span>Endo</span>
+                    </label>
+                    <label className="checkbox-label">
+                      <input
+                        type="checkbox"
+                        checked={formData.categories.includes('operative')}
+                        onChange={() => handleCategoryChange('operative')}
+                      />
+                      <span>Operative</span>
+                    </label>
+                    <label className="checkbox-label">
+                      <input
+                        type="checkbox"
+                        checked={formData.categories.includes('fixed')}
+                        onChange={() => handleCategoryChange('fixed')}
+                      />
+                      <span>Fixed</span>
                     </label>
                     <label className="checkbox-label">
                       <input

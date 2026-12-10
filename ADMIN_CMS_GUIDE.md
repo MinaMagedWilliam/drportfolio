@@ -66,7 +66,7 @@ Login with the admin credentials you created in Appwrite.
 In the dashboard, click **"Add New Project"** and fill in:
 
 - **Title:** Project name
-- **Category:** `clinical`, `motion`, or `digital`
+- **Categories:** `surgery`, `endo`, `operative`, `fixed`, `motion`, `digital`, or `portfolios` (select all that apply)
 - **Description:** Short summary (shown in grid)
 - **Details:** Full description (shown in modal)
 - **Technologies:** Comma-separated list (e.g., "CAD/CAM, 3D Printing")
@@ -208,7 +208,7 @@ Without these IDs, the admin system won't work (but your portfolio will show pla
 ✅ **Add unlimited portfolio projects** without editing code  
 ✅ **Upload project images** directly through the dashboard  
 ✅ **Edit projects anytime** with a visual interface  
-✅ **Organize by category** (clinical, motion, digital)  
+✅ **Organize by category** (surgery, endo, operative, fixed, motion, digital, portfolios)  
 ✅ **Manage everything in one place** - no more file editing!
 
 ---

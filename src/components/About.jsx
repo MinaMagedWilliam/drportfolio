@@ -30,10 +30,10 @@ const About = () => {
 
   const skills = [
     {
-      title: 'Clinical Dentistry',
-      description: 'Expert in advanced dental procedures with a focus on patient care and precision',
+      title: 'Restorative & Surgical Dentistry',
+      description: 'Surgery, endodontics, operative dentistry, and fixed prosthodontics',
       icon: '🦷',
-      filter: 'clinical',
+      filter: 'restorative',
       link: '#portfolio',
     },
     {
